@@ -26,11 +26,11 @@ Key results evaluated on the held-out GTSRB test set:
 - **MobileNetV2 (Transfer Learning):** **75.80% Test Accuracy** | **0.6777 Macro-F1** | **0.7527 Weighted-F1**
 ---
 ## 👨‍🍳 The Process
-I started by ingesting the GTSRB dataset (43 classes) via KaggleHub and conducting a thorough data quality audit. I confirmed zero missing values, zero duplicates, no corrupted image files, and verified that 100% of bounding boxes were spatially valid within canvas dimensions.
-Next, I performed exploratory data analysis on class imbalance and resolution distributions. Recognizing that consecutive frames in GTSRB belong to continuous video recording tracks of physical signs, I implemented track-aware data splitting. This prevented near-identical sequential frames from leaking into the validation set, ensuring genuine model evaluation metrics.
-To prepare the image data, I resized all samples to a standardized $32 \times 32$ spatial resolution, normalized pixel values to $[0, 1]$, and established a real-time augmentation pipeline incorporating rotation, spatial translations, zoom, and brightness shifts to simulate realistic driving variations.
-I then built and benchmarked three distinct model architectures from simple to advanced: a baseline Multi-Layer Perceptron (MLP), a custom 3-block Convolutional Neural Network (Conv2D + BatchNorm + ReLU + MaxPool + Dropout), and a pre-trained MobileNetV2 architecture utilizing a two-phase transfer learning strategy (frozen backbone feature extraction followed by low-learning-rate fine-tuning).
-Finally, I evaluated model explainability and safety. I applied Grad-CAM heatmaps to confirm the Custom CNN focused on sign pictograms rather than background noise, stress-tested the model under 5 adverse driving conditions, and validated performance on unseen real-world traffic sign images.
+* **Data Ingestion & Audit:** Ingested the GTSRB dataset (43 classes) via KaggleHub, verified zero missing/corrupted values, and confirmed valid bounding boxes.
+* **Smart Data Splitting:** Implemented track-aware splitting to prevent consecutive video frames from leaking into the validation set.
+* **Preprocessing & Augmentation:** Standardized images to $32 \times 32$ resolution, normalized pixels to $[0, 1]$, and applied a real-time augmentation pipeline (rotation, zoom, brightness).
+* **Model Benchmarking:** Built and tested three architectures: a baseline MLP, a custom 3-block CNN, and a fine-tuned MobileNetV2 (transfer learning).
+* **Evaluation & Explainability:** Used Grad-CAM heatmaps to confirm focus on sign pictograms, stress-tested under 5 adverse driving conditions, and validated on unseen real-world images.
 ---
 ## 📚 What I Learned
 During this project, I strengthened key skills in deep learning, computer vision, data auditing, and explainable AI:
