@@ -24,6 +24,13 @@ Key results evaluated on the held-out GTSRB test set:
 - **Custom Deep CNN (Best Model):** **98.30% Test Accuracy** | **0.9672 Macro-F1** | **0.9827 Weighted-F1**
 - **Baseline MLP:** **84.32% Test Accuracy** | **0.7812 Macro-F1** | **0.8403 Weighted-F1**
 - **MobileNetV2 (Transfer Learning):** **75.80% Test Accuracy** | **0.6777 Macro-F1** | **0.7527 Weighted-F1**
+## 👥 Team & Contribution Breakdown
+This project was developed as a team of 4. Tasks were divided across key stages of the data science and deep learning pipeline:
+1. Le, Thi Thuc Trang and I : Data Description and Preperation
+2. Hamal, Subash, Kumar, Ajay and I : Models (3 models)
+3. Hamal, Subash, Kumar, Ajay : Which models worked and how well did they work
+4. I : Computational results and Outlook
+
 ---
 ## 👨‍🍳 The Process
 * **Data Ingestion & Audit:** Ingested the GTSRB dataset (43 classes) via KaggleHub, verified zero missing/corrupted values, and confirmed valid bounding boxes.
